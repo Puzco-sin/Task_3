@@ -19,6 +19,18 @@ class BasePage:
     def find_all(self, locator):
         return self.wait.until(lambda driver: driver.find_elements(*locator))
 
+    def find_all_now(self, locator):
+        return self.driver.find_elements(*locator)
+
+    def is_any_visible(self, locator) -> bool:
+        return any(element.is_displayed() for element in self.find_all_now(locator))
+
+    def get_current_url(self) -> str:
+        return self.driver.current_url
+
+    def execute_script(self, script: str, *args):
+        return self.driver.execute_script(script, *args)
+
     def click(self, locator):
         element = self.wait.until(EC.element_to_be_clickable(locator))
         try:
@@ -39,3 +51,6 @@ class BasePage:
 
     def wait_until_url_contains(self, text: str):
         self.wait.until(EC.url_contains(text))
+
+    def wait_until_url_not_contains(self, text: str):
+        self.wait.until(lambda driver: text not in self.get_current_url())

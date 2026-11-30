@@ -25,13 +25,10 @@ class MainPage(BasePage):
         elements = self.find_all(MainLocators.MODAL_CLOSE)
         for element in elements:
             if element.is_displayed():
-                self.driver.execute_script("arguments[0].click();", element)
+                self.execute_script("arguments[0].click();", element)
                 break
         self.wait.until(
-            lambda driver: not any(
-                element.is_displayed()
-                for element in driver.find_elements(*MainLocators.MODAL_TITLE)
-            )
+            lambda driver: not self.is_any_visible(MainLocators.MODAL_TITLE)
         )
 
     def add_bun_to_order(self):
@@ -47,11 +44,11 @@ target.dispatchEvent(new DragEvent('dragover', {bubbles: true, cancelable: true,
 target.dispatchEvent(new DragEvent('drop', {bubbles: true, cancelable: true, dataTransfer: data}));
 source.dispatchEvent(new DragEvent('dragend', {bubbles: true, cancelable: true, dataTransfer: data}));
 """
-        self.driver.execute_script(script, bun, target)
+        self.execute_script(script, bun, target)
         self.wait.until(lambda driver: self.get_bun_counter() == 2)
 
     def get_bun_counter(self) -> int:
-        elements = self.driver.find_elements(*MainLocators.INGREDIENT_COUNTER)
+        elements = self.find_all_now(MainLocators.INGREDIENT_COUNTER)
         if not elements:
             return 0
         text = elements[0].text.strip()
@@ -62,7 +59,7 @@ source.dispatchEvent(new DragEvent('dragend', {bubbles: true, cancelable: true, 
 
     def get_order_number(self) -> str:
         def get_real_number(driver):
-            elements = driver.find_elements(*MainLocators.ORDER_NUMBER)
+            elements = self.find_all_now(MainLocators.ORDER_NUMBER)
             for element in elements:
                 text = element.text.strip()
                 if text.isdigit() and text != "9999":

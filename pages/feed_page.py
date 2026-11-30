@@ -7,9 +7,9 @@ class FeedPage(BasePage):
         self.click(FeedLocators.ORDER_CARD)
 
     def is_order_modal_visible(self) -> bool:
-        if "/feed/" not in self.driver.current_url:
+        if "/feed/" not in self.get_current_url():
             return False
-        for modal in self.driver.find_elements(*FeedLocators.ORDER_MODAL):
+        for modal in self.find_all_now(FeedLocators.ORDER_MODAL):
             if modal.is_displayed() and modal.text.strip():
                 return True
         return False

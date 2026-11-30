@@ -4,22 +4,17 @@ import uuid
 import allure
 import pytest
 import requests
-from dotenv import load_dotenv
 from selenium import webdriver
 
-
-load_dotenv()
-
-
-BASE_URL = os.getenv("BASE_URL", "https://qa-stellarburgers.education-services.ru")
-API_URL = os.getenv("API_URL", f"{BASE_URL}/api")
+from data import BROWSERS, BROWSER_WINDOW_SIZE, TEST_PASSWORD, TEST_USER_NAME
+from urls import API_URL
 
 
-@pytest.fixture(params=["chrome", "firefox"])
+@pytest.fixture(params=BROWSERS)
 def driver(request):
     if request.param == "chrome":
         options = webdriver.ChromeOptions()
-        options.add_argument("--window-size=1920,1080")
+        options.add_argument(f"--window-size={BROWSER_WINDOW_SIZE}")
         browser = webdriver.Chrome(options=options)
     else:
         options = webdriver.FirefoxOptions()
@@ -28,11 +23,6 @@ def driver(request):
     browser.implicitly_wait(3)
     yield browser
     browser.quit()
-
-
-@pytest.fixture
-def base_url():
-    return BASE_URL
 
 
 @pytest.fixture
@@ -45,10 +35,10 @@ def account():
 
     unique = uuid.uuid4().hex
     email = f"qa_{unique}@example.com"
-    password = "QaPassword123"
+    password = TEST_PASSWORD
     response = requests.post(
         f"{API_URL}/auth/register",
-        json={"email": email, "password": password, "name": "QA User"},
+        json={"email": email, "password": password, "name": TEST_USER_NAME},
         timeout=15,
     )
     response.raise_for_status()

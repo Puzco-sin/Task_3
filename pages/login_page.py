@@ -10,4 +10,4 @@ class LoginPage(BasePage):
         self.enter_text(LoginLocators.EMAIL_INPUT, email)
         self.enter_text(LoginLocators.PASSWORD_INPUT, password)
         self.click(LoginLocators.LOGIN_BUTTON)
-        self.wait.until(lambda driver: "/login" not in driver.current_url)
+        self.wait_until_url_not_contains("/login")
