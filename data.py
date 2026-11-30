@@ -1,0 +1,4 @@
+BROWSERS = ("chrome", "firefox")
+BROWSER_WINDOW_SIZE = "1920,1080"
+TEST_PASSWORD = "QaPassword123"
+TEST_USER_NAME = "QA User"
